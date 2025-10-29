@@ -1,0 +1,136 @@
+# SQL Practice Collection - .gitignore
+
+# Database files (keep sample databases, ignore temporary ones)
+*.db-journal
+*.db-wal
+*.db-shm
+*.db-temp
+*.db-backup
+*.db-old
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Personal notes and drafts
+notes.txt
+draft.md
+TODO.md
+PERSONAL.md
+
+# Large data files (if any)
+*.csv.bak
+*.json.bak
+large_data/
+
+# Test outputs
+test_output/
+output/
+results/
+
+# Documentation build
+docs/_build/
+site/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Profiling data
+*.prof
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# pycache
+__pycache__/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg

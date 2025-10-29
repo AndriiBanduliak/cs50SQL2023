@@ -1,0 +1,35 @@
+name: SQL Lint
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  sql-lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup SQLite
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y sqlite3
+    
+    - name: Lint SQL files
+      run: |
+        echo "Checking SQL syntax..."
+        find . -name "*.sql" -not -path "./.git/*" | while read file; do
+          echo "Checking $file"
+          sqlite3 /dev/null < "$file" 2>&1 || echo "Syntax error in $file"
+        done
+    
+    - name: Check database integrity
+      run: |
+        echo "Checking database integrity..."
+        find . -name "*.db" -not -path "./.git/*" | while read db; do
+          echo "Checking $db"
+          sqlite3 "$db" "PRAGMA integrity_check;" || echo "Integrity check failed for $db"
+        done
